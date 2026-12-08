@@ -2,8 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Own Ruler">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#191210">
 <title>Own Ruler</title>
 <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,8 +14,12 @@
 --bg:#1f1713;--sf:#2b201a;--tx:#eadfd2;--mu:#a8957f;--ac:#c9a15d;--ln:#ffffff17;--au:#000000a8}
 
 [data-t=dawn]{--bg:#f1e8dc;--sf:#e6d9c8;--tx:#2c211a;--mu:#7d6a58;--ac:#8a5a2b;--ln:#2c211a1f;--au:#3a2a1c66}
+
+[data-t=finance]{--bg:#191210;--sf:#2a1e18;--tx:#f2e6dc;--mu:#947a6d;--ac:#e6a369;--ln:#ffffff0a;--au:#000000a8;--green:#a4c97a;--card-radius:16px}
+
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior-y:none}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
 h1,h2,.big{font-family:Philosopher,Georgia,"Times New Roman",serif;font-weight:700;margin:0}
 h1{font-size:26px;padding-top:16px}h2{font-size:19px;margin:22px 0 4px;color:var(--ac)}
@@ -30,7 +37,7 @@ h1{font-size:26px;padding-top:16px}h2{font-size:19px;margin:22px 0 4px;color:var
 .ck.on{background:var(--ac);border-color:var(--ac)}.ck svg{width:15px;height:15px;opacity:0}.ck.on svg{opacity:1}
 .st{display:flex;align-items:center;gap:5px;color:var(--mu);font-size:14px}.st button{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font-size:17px;cursor:pointer}.st input{width:44px;text-align:center}
 .cmi{width:calc(100% - 10px);margin:0 0 10px 10px}
-input,select,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:0;-webkit-appearance:none;appearance:none}
 textarea{width:100%;min-height:72px;resize:vertical}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .btn{background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font:600 15px Onest,system-ui,sans-serif;cursor:pointer}.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
@@ -46,17 +53,25 @@ textarea{width:100%;min-height:72px;resize:vertical}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cd{aspect-ratio:1;border-radius:10px;border:1px solid var(--ln);background:color-mix(in srgb,var(--ac) calc(var(--p)*55%),var(--sf));color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:inherit}
 .cd small{font-size:10px;color:var(--mu)}.cd.tdy{outline:2px solid var(--ac)}.cd.au{background:var(--au);box-shadow:0 0 10px 2px var(--au)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
 nav button{flex:1;background:none;border:0;color:var(--mu);font:500 15px Onest,system-ui,sans-serif;padding:16px 0;cursor:pointer}nav button.on{color:var(--ac);font-weight:600}
 @media (prefers-reduced-motion:no-preference){.wrap>*{animation:f .35s ease-out}@keyframes f{from{opacity:.4}}}
+[data-t=finance] .stats .big{color:var(--ac)}
+[data-t=finance] .stats small{color:var(--mu)}
+[data-t=finance] .card{background:var(--sf);border-radius:var(--card-radius);padding:16px;margin-bottom:12px}
+[data-t=finance] .income{color:var(--green)}
+[data-t=finance] .expense{color:var(--tx)}
+[data-t=finance] .balance{color:var(--ac)}
+[data-t=finance] .seg button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+[data-t=finance] .btn{background:var(--ac);color:var(--bg)}
+[data-t=finance] .btn.g{background:var(--sf);color:var(--tx);border-color:var(--ln)}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <nav><button data-v="today">Сегодня</button><button data-v="cal">Календарь</button><button data-v="notes">Записи</button><button data-v="path">Путь</button><button data-v="set">Настройки</button></nav>
-<script>
-const LK='ownruler.v2',pad=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
-const TH={brown:'Корень',dawn:'Рассвет'};
+<script> const LK='ownruler.v2',pad=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
+const TH={brown:'Корень',dawn:'Рассвет',finance:'Учёт'};
 const DEF=()=>({blocks:['Утро','День','Вечер'],habits:[
  {id:'h1',n:'Английский, мин',b:0,t:'n',g:10,r:1},{id:'h2',n:'Чтение, страниц',b:2,t:'n',g:10,r:1},
  {id:'h3',n:'Тренировка',b:1,t:'c',g:1,r:1},{id:'h4',n:'Растяжка',b:0,t:'c',g:1,r:0},{id:'h5',n:'Ритуал',b:0,t:'c',g:1,r:1},
@@ -66,7 +81,7 @@ let S=null,view='today',sub='d',per='7',nsub='m',psub='g',calm=null,cur=null,bk=
 try{S=JSON.parse(localStorage.getItem(LK))}catch(e){}
 if(!S||!S.habits)S=DEF();mig(S);
 function mig(o){if(o.v!==3){o.v=3;o.habits=o.habits.filter(h=>!/^h[1-8]$/.test(h.id));o.goals=o.goals||[];o.money=o.money||{inc:[],pots:[]};o.body=o.body||{m:[],log:{}};if(o.theme==='violet')o.theme='brown'}o.rep=o.rep||[];o.repdone=o.repdone||{};o.rv=o.rv||{};return o}
-const save=()=>{S.ts=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(push,800)};
+const save=()=>{S.ts=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){console.warn(e)}clearTimeout(tm);tm=setTimeout(push,800)};
 async function push(){if(cloud)try{await cloud.set({json:JSON.stringify(S),ts:S.ts})}catch(e){}}
 (async()=>{try{const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;
  cloud=db.collection('data/users/'+id).doc('state');const sn=await cloud.get();
@@ -80,7 +95,6 @@ const frac=(h,v)=>h.t==='n'?Math.min(1,(v||0)/(h.g||1)):(v?1:0);
 const act=(h,k)=>(!h.f||h.f<=k)&&(!h.x||k<h.x);
 const items=k=>[...S.habits.filter(h=>act(h,k)).map(h=>({r:h.r,f:frac(h,(S.log[k]||{})[h.id])})),...(S.tasks[k]||[]).map(x=>({r:x.r,f:x.d?1:0}))];
 const pr=(k,q)=>{let a=items(k);if(q){const r=a.filter(i=>i.r);if(r.length)a=r}return a.length?a.reduce((s,i)=>s+i.f,0)/a.length:0};
-
 const rp=k=>pr(k,1),ap=k=>pr(k,0);
 function streak(){let k=TD(),c=0,f=1;for(;;){if(rp(k)>=S.thr/100)c++;else if(!f)break;f=0;k=add(k,-1);if(c>9999)break}return c}
 const hash=k=>[...k].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0;
@@ -97,8 +111,7 @@ const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
 const rdue=k=>S.rep.filter(r=>r.d.includes(new Date(k+'T12:00').getDay()));
 const repBlock=k=>{const a=rdue(k),dn=S.repdone[k]||{};return a.length?`<h2>Повторить</h2>`+a.map(r=>`<div class="item"><div class="row"><button class="ck ${dn[r.id]?'on':''}" data-a="rd" data-id="${r.id}" data-k="${k}" aria-label="Повторено">${ICON}</button><span class="nm">${esc(r.n)} <i class="tag">${esc(r.c)}</i></span></div></div>`).join(''):''};
 const repUI=()=>`<p class="lbl">Что повторять и в какие дни. В эти дни список появится на экране дня.</p><div class="add"><input id="rn" placeholder="Что повторить: тема, правило, слова" aria-label="Тема"><input id="rc" list="rcs" placeholder="Категория: чай, английский" aria-label="Категория"><datalist id="rcs">${[...new Set(S.rep.map(r=>r.c))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div><div class="chips">${[1,2,3,4,5,6,0].map(d=>`<label class="mu"><input type="checkbox" class="rdv" value="${d}"> ${WD[d]}</label>`).join('')}</div><p><button class="btn" data-a="ar">Добавить</button></p>`+S.rep.map(r=>`<div class="note"><div class="nx">${esc(r.n)} <i class="tag">${esc(r.c)}</i></div><small class="mu">${r.d.slice().sort((a,b)=>(a||7)-(b||7)).map(d=>WD[d]).join(', ')}</small><button class="ic" data-a="dr" data-id="${r.id}" aria-label="Удалить">✕</button></div>`).join('');
-const gcur=g=>{const h=g.h&&hb(g.h);if(!h)return g.c||0;return Object.entries(S.log).filter(([k])=>k>=g.s).reduce((a,[k,l])=>a+(h.t==='n'?(l[h.id]||0):(l[h.id]?1:0)),0)+(g.c||0)};
-function path(){const T=TD(),sg=`<div class="seg">${[['g','Цели'],['b','Тело'],['m','НАЛИЧНОСТЬ']].map(([k,t])=>`<button class="${psub===k?'on':''}" data-a="ps" data-id="${k}">${t}</button>`).join('')}</div>`;
+const gcur=g=>{const h=g.h&&hb(g.h);if(!h)return g.c||0;return Object.entries(S.log).filter(([k])=>k>=g.s).reduce((a,[k,l])=>a+(h.t==='n'?(l[h.id]||0):(l[h.id]?1:0)),0)+(g.c||0)}; function path(){const T=TD(),sg=`<div class="seg">${[['g','Цели'],['b','Тело'],['m','НАЛИЧНОСТЬ']].map(([k,t])=>`<button class="${psub===k?'on':''}" data-a="ps" data-id="${k}">${t}</button>`).join('')}</div>`;
  if(psub==='b')return sg+(S.body.m.map((m,i)=>{const ks=Object.keys(S.body.log).filter(k=>S.body.log[k][m]!=null).sort(),l=ks[ks.length-1],p=ks[ks.length-2];return `<div class="note"><div class="nx">${esc(m)}</div><small class="mu">${l?`последнее: ${fm(S.body.log[l][m])} (${l})${p?`, раньше ${fm(S.body.log[p][m])}`:''}`:'записей ещё нет'}</small><div class="add"><input type="number" step="any" id="bv${i}" placeholder="Значение сегодня" aria-label="${esc(m)}"><button class="btn g" data-a="bs" data-id="${i}">Записать</button></div><button class="ic" data-a="bd" data-id="${i}" aria-label="Убрать">✕</button></div>`}).join('')||'<p class="lbl">Добавь параметры: вес тела, жим, присед, обхват руки.</p>')+`<div class="add"><input id="bm" placeholder="Новый параметр, например: Вес, кг" aria-label="Параметр"><button class="btn" data-a="bm">Добавить</button></div>`;
  if(psub==='m'){const M=S.money,sm=k=>M.pots.filter(p=>p.k===k).reduce((a,p)=>a+p.a,0),ym=T.slice(0,7);
   const pots=M.pots.map(p=>`<div class="note"><div class="nx">${esc(p.n)} <i class="tag">${p.k==='s'?'копилка':'вложение'}</i></div>${p.t?`<div class="bar"><i style="width:${Math.min(100,p.a/p.t*100)}%"></i></div>`:''}<small class="mu">${fm(p.a)}${p.t?` из ${fm(p.t)}`:''}</small><div class="add"><input type="number" id="pa${p.id}" placeholder="Добавить сумму" aria-label="Сумма"><button class="btn g" data-a="pa" data-id="${p.id}">Добавить</button></div><button class="ic" data-a="dp" data-id="${p.id}" aria-label="Удалить">✕</button></div>`).join('');
@@ -113,7 +126,7 @@ function day(k,nav){const T=TD(),past=k<T,l=S.log[k]||{},c=S.cm[k]||{},dd=S.day[
  <h1>${esc(fmt(k))}</h1>${qq?`<div class="q">${esc(qq.x)}${qq.s?` — ${esc(qq.s)}`:''}</div>`:''}
  <div class="stats"><div><div class="big">${Math.round(rp(k)*100)}%</div><small>обязательные</small></div><div><div class="big">${streak()}</div><small>дней подряд, ${mil()}</small></div></div>
  ${nav&&new Date(k+'T12:00').getDay()===0?'<div class="q">Воскресенье: подведи итог недели. <button class="btn g" data-a="wk">Открыть итог</button></div>':''}${repBlock(k)}${bl||'<p class="lbl">Добавь дела в настройках.</p>'}
- <h2>Добавить</h2><div class="add"><input id="tx" placeholder="Дело или задача: куда сходить, с кем встретиться" aria-label="Название"><select id="tb" aria-label="Блок">${S.blocks.map((b,i)=>`<option value="${i}">${esc(b)}</option>`).join('')}</select><select id="ts" aria-label="Повтор"><option value="d">Каждый день</option><option value="t">Только в этот день</option></select><select id="ty" aria-label="Тип"><option value="c">Галочка</option><option value="n">Число</option></select><input id="tg" type="number" min="1" value="10" aria-label="Цель на день" style="flex:0 1 80px"><input id="tt" type="time" aria-label="Время"><label class="mu"><input type="checkbox" id="tr"> обязательное</label><label class="mu"><input type="checkbox" id="tdv"> развитие</label><button class="btn" data-a="addt" data-k="${k}">Добавить</button></div>
+ <h2>Добавить</h2><div class="add"><input id="tx" placeholder="Дело или задача" aria-label="Название"><select id="tb" aria-label="Блок">${S.blocks.map((b,i)=>`<option value="${i}">${esc(b)}</option>`).join('')}</select><select id="ts" aria-label="Повтор"><option value="d">Каждый день</option><option value="t">Только в этот день</option></select><select id="ty" aria-label="Тип"><option value="c">Галочка</option><option value="n">Число</option></select><input id="tg" type="number" min="1" value="10" aria-label="Цель на день" style="flex:0 1 80px"><input id="tt" type="time" aria-label="Время"><label class="mu"><input type="checkbox" id="tr"> обязательное</label><label class="mu"><input type="checkbox" id="tdv"> развитие</label><button class="btn" data-a="addt" data-k="${k}">Добавить</button></div>
  <h2>Итог дня</h2><textarea data-df="s" data-k="${k}" aria-label="Итог дня">${esc(dd.s)}</textarea><h2>Свободная заметка</h2><textarea data-df="f" data-k="${k}" aria-label="Заметка">${esc(dd.f)}</textarea>`}
 function stats(){const T=TD();let ks=[...Object.keys(S.log),...Object.keys(S.tasks)].sort(),n=per==='all'?(ks.length?Math.min(366,Math.round((new Date(T)-new Date(ks[0]))/864e5)+1):1):+per;
  const days=[...Array(n)].map((_,i)=>add(T,i-n+1)),av=f=>Math.round(days.reduce((a,k)=>a+f(k),0)/n*100);
